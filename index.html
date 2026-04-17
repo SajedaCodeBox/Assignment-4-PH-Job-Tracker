@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Assignment-4-PH-Job-Tracker</title>
+</head>
+<!-- Tailwind Link -->
+ <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+<!-- Tailwind + Daisy Link -->
+<link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+
+<body class="bg-gray-300 min-h-100% max-w-cover ">
+
+    <!-- header section -->
+    <header class="w-[80%] mx-auto space-y-2 mt-3">
+        <h1 class="font-bold text-2xl">Job Application Tracker</h1>
+        <div class="grid lg:grid-cols-3 gap-8 sm:grid-cols-1 md:grid-cols-1">
+            <div class="bg-white p-4">
+                <p>Total</p>
+                <p id="total" class="font-bold">0</p>
+            </div>
+            <div class="bg-white p-4">
+                <p>Interview</p>
+                <p id="interviewCount" class="font-bold text-green-600">0</p>
+            </div>
+            <div class="bg-white p-4">
+                <p>Rejected</p>
+                <p id="rejectedCount" class="font-bold text-red-600">0</p>
+            </div>
+        </div>
+    </header>
+    
+    <hr class=" mx-auto my-8 w-[80%] border-none bg-[#E6E7E9] h-0.5">
+    <!-- main part -->
+    <main class=" w-[80%] mx-auto">
+    <div class=" flex  justify-between">
+        <h3 class="font-bold text-xl">Available Jobs</h3>
+    <p class="text-gray-500 font-bold" >
+        <span id="jobscountCalculate">0</span> to <span id="jobsCount">8</span>jobs</p>
+    </div>
+
+    <!-- From Daisy UI -->
+     <div class=" py-9 flex gap-3">
+    <button onclick="toggleStyle('all_filter_button')" id="all_filter_button" class="btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl px-15 btn-primary border-none">All</button>
+
+    <button onclick="toggleStyle('interview_filter_button')" id="interview_filter_button" class="btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl bg-white ">Interview</button>
+
+    <button onclick="toggleStyle('rejected_filter_button')" id="rejected_filter_button" class="btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl bg-white">Rejected</button>
+     </div>
+    <!-- Filter Section -->
+     <section id="filterSection" class="hidden">
+
+     </section>
+
+
+  
+    <section id="allcards" class=" space-y-5 ">
+        <!-- card-1 -->
+        <div class=" flex justify-between bg-white p-6  rounded-2xl hover:shadow-2xl hover:translate-y-0.5 transition-all duration-200 animate-fadeUp">
+            <!-- mainpart-1 -->
+            <div class=" space-y-4" >
+                 <!-- part-1 -->
+                <div>
+                    <p class=" heading text-xl font-bold">Mobile First Corp</p>
+                    <p class=" status1 text-gray-500">React Native Developer</p>
+                </div>
+
+                <!-- part-2 -->
+                <p class=" status2 text-gray-500">Remote • Full-time • $130,000 - $175,000</p>
+
+
+                <!-- part-3 -->
+                 <div>
+                <button class=" notApplied btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-10 bg-gray-200 text-[14px]">Not Applied</button>
+                <p class=" status3 text-gray-700">Build cross-platform  mobile applications using React Native.  Work on products used by millions of users worldwide.</p>
+                </div>
+
+                <!-- part-4 -->
+                <div>
+                    <button  class="interviewBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-green-600  text-[14px] text-green-600">INTERVIEW</button>
+                    <button class="rejectedBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-red-600 text-[14px] text-red-600 ">REJECTED</button>
+                </div>
+                </div>
+            <!-- mainpart-2 -->
+            <div  class=" border border-gray-400 rounded-[50%] w-10 h-10 p-2" id="trash">
+                <img src="./images/Trash.png" alt="" class=" w-6 h-6 ">
+            </div>
+            </div>
+   
+            <!-- card-2 -->
+        <div class="flex justify-between bg-white p-6 rounded-2xl hover:shadow-2xl hover:translate-y-0.5 transition-all duration-200 animate-fadeUp">
+            <!-- mainpart-1 -->
+            <div class="space-y-4" >
+                 <!-- part-1 -->
+                <div>
+                    <p class="heading mobile-first text-xl font-bold">WebFlow Agency</p>
+                    <p class="status1 react_native text-gray-500">Web Designer & Developer</p>
+                </div>
+
+                <!-- part-2 -->
+                <p class="status2 text-gray-500">Los Angeles, CA • Part-time • $80,000 - $120,000</p>
+
+
+                <!-- part-3 -->
+                 <div>
+                <button class="notApplied btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-10 bg-gray-200 text-[14px]">Not Applied</button>
+
+                <p class="status3 text-gray-700">Create stunning web experiences for high-profile clients. Must have portfolio and experience with modern web design trends.</p>
+                </div>
+
+                <!-- part-4 -->
+                <div>
+                    <button class="interviewBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-green-600  text-[14px] text-green-600">INTERVIEW</button>
+                    <button class="rejectedBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-red-600 text-[14px] text-red-600 ">REJECTED</button>
+                </div>
+                </div>
+            <!-- mainpart-2 -->
+            <div class="border border-gray-400 rounded-[50%] w-10 h-10 p-2"  id="trash2">
+                <img src="./images/Trash.png" alt="" class="trash w-6 h-6 ">
+            </div>
+            </div>
+            <!-- card-3 -->
+        <div class="flex justify-between bg-white p-6 rounded-2xl hover:shadow-2xl hover:translate-y-0.5 transition-all duration-200 animate-fadeUp">
+            <!-- mainpart-1 -->
+            <div class="space-y-4" >
+                 <!-- part-1 -->
+                <div>
+                    <p class="heading mobile-first text-xl font-bold">DataViz Solutions</p>
+                    <p class="status1 react_native text-gray-500">Data Visualization Specialist</p>
+                </div>
+
+                <!-- part-2 -->
+                <p class="status2 text-gray-500">Boston, MA • Full-time • $125,000 - $165,000</p>
+
+
+                <!-- part-3 -->
+                 <div>
+                <button class="notApplied btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-10 bg-gray-200 text-[14px]">Not Applied</button>
+
+                <p class="status3 text-gray-700">Transform complex data into compelling visualizations. Required skills: D3.js, React, and strong analytical thinking.</p>
+                </div>
+
+                <!-- part-4 -->
+                <div>
+                    <button class="interviewBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-green-600  text-[14px] text-green-600">INTERVIEW</button>
+                    <button class="rejectedBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-red-600 text-[14px] text-red-600 ">REJECTED</button>
+                </div>
+                </div>
+            <!-- mainpart-2 -->
+            <div class="border border-gray-400 rounded-[50%] w-10 h-10 p-2"  id="trash3">
+                <img src="./images/Trash.png" alt="" class="w-6 h-6 ">
+            </div>
+            </div>
+            <!-- card-4 -->
+        <div class="flex justify-between bg-white p-6 rounded-2xl hover:shadow-2xl hover:translate-y-0.5 transition-all duration-200 animate-fadeUp">
+            <!-- mainpart-1 -->
+            <div class="space-y-4" >
+                 <!-- part-1 -->
+                <div>
+                    <p class="heading mobile-first text-xl font-bold">CloudFirst Inc</p>
+                    <p class="status1 react_native text-gray-500">Backend Developer</p>
+                </div>
+
+                <!-- part-2 -->
+                <p class="status2 text-gray-500">Seattle, WA • Full-time • $140,000 - $190,000</p>
+
+
+                <!-- part-3 -->
+                 <div>
+                <button class="notApplied btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-10 bg-gray-200 text-[14px]">Not Applied</button>
+
+                <p class="status3 text-gray-700">Design and maintain scalable backend systems using Python and AWS. Work with modern DevOps practices and cloud infrastructure.</p>
+                </div>
+
+                <!-- part-4 -->
+                <div>
+                    <button class="interviewBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-green-600  text-[14px] text-green-600">INTERVIEW</button>
+                    <button class="rejectedBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-red-600 text-[14px] text-red-600 ">REJECTED</button>
+                </div>
+                </div>
+            <!-- mainpart-2 -->
+            <div class="border border-gray-400 rounded-[50%] w-10 h-10 p-2"  id="trash4">
+                <img src="./images/Trash.png" alt="" class="w-6 h-6 ">
+            </div>
+            </div>
+            <!-- card-5 -->
+        <div class="flex justify-between bg-white p-6 rounded-2xl hover:shadow-2xl hover:translate-y-0.5 transition-all duration-200 animate-fadeUp">
+            <!-- mainpart-1 -->
+            <div class="space-y-4" >
+                 <!-- part-1 -->
+                <div>
+                    <p class="heading mobile-first text-xl font-bold">Innovation Labs</p>
+                    <p class="status1 react_native text-gray-500">UI/UX Engineer</p>
+                </div>
+
+                <!-- part-2 -->
+                <p class="status2 text-gray-500">Austin, TX • Full-time • $110,000 - $150,000</p>
+
+
+                <!-- part-3 -->
+                 <div>
+                <button class="notApplied btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-10 bg-gray-200 text-[14px]">Not Applied</button>
+
+                <p class="status3 text-gray-700">Create beautiful and functional user interfaces for our suite of products. Strong design skills and frontend development expertise required.</p>
+                </div>
+
+                <!-- part-4 -->
+                <div>
+                    <button class="interviewBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-green-600  text-[14px] text-green-600">INTERVIEW</button>
+                    <button class="rejectedBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-red-600 text-[14px] text-red-600 ">REJECTED</button>
+                </div>
+                </div>
+            <!-- mainpart-2 -->
+            <div class="border border-gray-400 rounded-[50%] w-10 h-10 p-2"  id="trash5">
+                <img src="./images/Trash.png" alt="" class="w-6 h-6 ">
+            </div>
+            </div>
+            <!-- card-6 -->
+        <div class="flex justify-between bg-white p-6 rounded-2xl hover:shadow-2xl hover:translate-y-0.5 transition-all duration-200 animate-fadeUp">
+            <!-- mainpart-1 -->
+            <div class="space-y-4" >
+                 <!-- part-1 -->
+                <div>
+                    <p class="heading mobile-first text-xl font-bold">MegaCorp Solutions</p>
+                    <p class="status1 react_native text-gray-500">JavaScript Developer</p>
+                </div>
+
+                <!-- part-2 -->
+                <p class="status2 text-gray-500">New York, NY • Full-time • $130,000 - $170,00</p>
+
+
+                <!-- part-3 -->
+                 <div>
+                <button class="notApplied btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-10 bg-gray-200 text-[14px]">Not Applied</button>
+
+                <p class="status3 text-gray-700">Build enterprise applications with JavaScript and modern frameworks. We offer competitive compensation, health insurance, and professional development opportunities.</p>
+                </div>
+
+                <!-- part-4 -->
+                <div>
+                    <button class="interviewBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-green-600  text-[14px] text-green-600">INTERVIEW</button>
+                    <button class="rejectedBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-red-600 text-[14px] text-red-600 ">REJECTED</button>
+                </div>
+                </div>
+            <!-- mainpart-2 -->
+            <div class="border border-gray-400 rounded-[50%] w-10 h-10 p-2"  id="trash6">
+                <img src="./images/Trash.png" alt="" class="w-6 h-6 ">
+            </div>
+            </div>
+            <!-- card-7 -->
+        <div class="flex justify-between bg-white p-6 rounded-2xl hover:shadow-2xl hover:translate-y-0.5 transition-all duration-200 animate-fadeUp">
+            <!-- mainpart-1 -->
+            <div class="space-y-4" >
+                 <!-- part-1 -->
+                <div>
+                    <p class="heading mobile-first text-xl font-bold">StartupXYZ</p>
+                    <p class="status1 react_native text-gray-500">Full Stack Engineer</p>
+                </div>
+
+                <!-- part-2 -->
+                <p class="status2 text-gray-500">Remote • Full-time • $120,000 - $160,000</p>
+
+
+                <!-- part-3 -->
+                 <div>
+                <button class="notApplied btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-10 bg-gray-200 text-[14px]">Not Applied</button>
+
+                <p class="status3 text-gray-700">Join our fast-growing startup and work on our core platform. Experience with Node.js and React required. Great benefits and equity package included.</p>
+                </div>
+
+                <!-- part-4 -->
+                <div>
+                    <button class="interviewBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-green-600  text-[14px] text-green-600">INTERVIEW</button>
+                    <button class="rejectedBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-red-600 text-[14px] text-red-600 ">REJECTED</button>
+                </div>
+                </div>
+            <!-- mainpart-2 -->
+            <div class="border border-gray-400 rounded-[50%] w-10 h-10 p-2"  id="trash7">
+                <img src="./images/Trash.png" alt="" class="w-6 h-6 ">
+            </div>
+            </div>
+            <!-- card-8 -->
+        <div class="flex justify-between bg-white p-6 rounded-2xl hover:shadow-2xl hover:translate-y-0.5 transition-all duration-200 animate-fadeUp">
+            <!-- mainpart-1 -->
+            <div class="space-y-4" >
+                 <!-- part-1 -->
+                <div>
+                    <p class="heading mobile-first text-xl font-bold">TechCorp Industries</p>
+                    <p class="status1 react_native text-gray-500">Senior Frontend Developer</p>
+                </div>
+
+                <!-- part-2 -->
+                <p class="status2 text-gray-500">San Francisco, CA • Full-time • $130,000 - $175,000</p>
+
+
+                <!-- part-3 -->
+                 <div>
+                <button class="notApplied btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-10 bg-gray-200 text-[14px]">Not Applied</button>
+
+                <p class="status3 text-gray-700">We are looking for an experienced Frontend Developer to build scalable web applications using React and TypeScript. You will work with a talented team on cutting-edge projects.</p>
+                </div>
+
+                <!-- part-4 -->
+                <div>
+                    <button class="interviewBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-green-600  text-[14px] text-green-600">INTERVIEW</button>
+                    <button class="rejectedBtn btn btn-xs sm:btn-sm md:btn-md lg:btn-lg xl:btn-xl h-12 bg-transparent border-red-600 text-[14px] text-red-600 ">REJECTED</button>
+                </div>
+                </div>
+            <!-- mainpart-2 -->
+            <div class="border border-gray-400 rounded-[50%] w-10 h-10 p-2"  id="trash8">
+                <img src="./images/Trash.png" alt="" class="w-6 h-6 ">
+            </div>
+            </div>
+    </section>
+    </main>
+    <!-- Empty State -->
+     <div id="emptyState" class="hidden">
+     <div  class=" w-[80%] mx-auto bg-white rounded-2xl my-5 flex flex-col justify-center items-center pb-20 pt-20">
+        
+        <div>
+            <img src="./images/jobs.png" alt="">
+        </div>
+        <p class="text-xl font-bold">No jobs available</p>
+        <p class="text-gray-600">Check back soon for new job opportunities</p>
+     </div>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
